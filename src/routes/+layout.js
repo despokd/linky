@@ -9,4 +9,4 @@ export const load = async () => {
     await waitLocale()
 }
 
-export const prerender = false;
+export const prerender = true;
