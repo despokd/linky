@@ -27,7 +27,7 @@
 	href={url}
 	rel="noopener noreferrer"
 	class="my-3 flex p-0.5"
-	btnClass="w-full"
+	btnClass="w-full dark:hover:bg-transparent"
 >
 	<div class="flex justify-between w-full gap-1">
 		<div class="w-5 h-5">
