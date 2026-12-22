@@ -2,32 +2,43 @@
 	import { GradientButton } from 'flowbite-svelte';
 	import '@fortawesome/fontawesome-free/css/all.min.css';
 
-	export let /** @type string */ name, /** @type string */ url;
+	/** @type {{ name: string, url: string, icon?: import('svelte').Snippet }} */
+	let { name, url, icon } = $props();
 
-	let iconClass = 'fa-brands fa-' + name.toLowerCase();
-	switch (name.toLowerCase()) {
-		case 'tequilian.de':
-			iconClass = 'fa-regular fa-lemon';
-			break;
-		case 'kdomaratius.de':
-			iconClass = 'fa-regular fa-user';
-			break;
-		case 'Donations':
-		case 'buymeacoffee':
-			iconClass = 'fa-regular fa-heart';
-			break;
-	}
+	const iconClass = $derived.by(() => {
+		switch (name.toLowerCase()) {
+			case 'tequilian.de':
+				return 'fa-regular fa-lemon';
+			case 'kdomaratius.de':
+				return 'fa-regular fa-user';
+			case 'donations':
+			case 'buymeacoffee':
+				return 'fa-regular fa-heart';
+			default:
+				return 'fa-brands fa-' + name.toLowerCase();
+		}
+	});
 </script>
 
-<GradientButton outline shadow size="xl" href={url} rel="noopener noreferrer" class="block my-3">
+<GradientButton
+	outline
+	shadow
+	size="xl"
+	href={url}
+	rel="noopener noreferrer"
+	class="my-3 flex p-0.5"
+	btnClass="w-full"
+>
 	<div class="flex justify-between w-full gap-1">
 		<div class="w-5 h-5">
-			<slot name="icon">
-				<i class="{iconClass}"></i>
-			</slot>
+			{#if icon}
+				{@render icon()}
+			{:else}
+				<i class={iconClass}></i>
+			{/if}
 		</div>
 		<div>{name}</div>
-		<div class="w-5 h-5" />
+		<div class="w-5 h-5"></div>
 	</div>
 </GradientButton>
 

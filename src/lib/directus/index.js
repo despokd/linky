@@ -1,47 +1,42 @@
-
 import { locale } from 'svelte-i18n';
 import { get } from 'svelte/store';
-import { defaultLocale } from '$lib/i18n';
+import { defaultLocale } from '#lib/i18n/index.js';
 
 /**
- * Find fields in a collection with correct  or similar language code
+ * Find fields in a collection with correct or similar language code
  * @param {any} translations
  * @returns {any}
  */
 export function getTranslation(translations) {
-    let foundTranslation = {};
-    if (!translations) return foundTranslation;
+	if (!translations || translations.length === 0) return {};
 
-    // code from svelte-i18n or browser language
-    let languagesToCheck = [get(locale), defaultLocale];
+	// code from svelte-i18n or browser language, then the default; no duplicates or empty values
+	/** @type {string[]} */
+	const languagesToCheck = [...new Set([get(locale), defaultLocale])].filter(
+		/** @returns {language is string} */ (language) =>
+			typeof language === 'string' && language !== ''
+	);
 
-    // remove duplicates, empty values and undefined
-    languagesToCheck.filter((language, index) => languagesToCheck.indexOf(language) === index);
-    languagesToCheck.filter((language) => language && language !== '');
+	/** @param {(code: string, language: string) => boolean} matches */
+	const findBy = (matches) => {
+		for (const language of languagesToCheck) {
+			const found = translations.find(
+				(/** @type {{ languages_code: string }} */ translation) =>
+					typeof translation.languages_code === 'string' &&
+					matches(translation.languages_code, language)
+			);
+			if (found) return found;
+		}
+	};
 
-    // search for exact match (ISO 639-2, 'en-GB' or 'de-DE')
-    if (!foundTranslation || Object.keys(foundTranslation).length === 0) {
-        languagesToCheck.every((language) => {
-            foundTranslation = translations.find((/** @type {{ languages_code: string; }} */ translation) => translation.languages_code === language) ?? foundTranslation;
-            return !foundTranslation;
-        });
-    }
+	const foundTranslation =
+		// exact match ('en-GB' or 'de-DE')
+		findBy((code, language) => code === language) ??
+		// similar match ('en' or 'de')
+		findBy((code, language) => code.slice(0, 2) === language.slice(0, 2)) ??
+		// first translation
+		translations[0];
 
-    // search for similar match (ISO 639-1, 'en' or 'de')
-    if (!foundTranslation || Object.keys(foundTranslation).length === 0) {
-        languagesToCheck.every((language) => {
-            foundTranslation = translations.find((/** @type {{ languages_code: string; }} */ translation) => translation.languages_code.slice(0, 2) === language.slice(0, 2))
-            return !foundTranslation;
-        });
-    }
-
-    // use first translation
-    if (!foundTranslation || Object.keys(foundTranslation).length === 0) {
-        foundTranslation = translations[0] ?? {};
-    }
-
-    // debug info
-    foundTranslation._checkedLanguages = languagesToCheck;
-
-    return foundTranslation;
+	// debug info
+	return { ...foundTranslation, _checkedLanguages: languagesToCheck };
 }
