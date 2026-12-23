@@ -1,11 +1,11 @@
 import { readItems } from '@directus/sdk';
-import { directus } from '$lib/directus/client';
+import { directus } from '#lib/directus/client.js';
 
 /** @type {import('./$types').PageServerLoad} */
 export async function load() {
-    let global = await directus.request(readItems('global_translations'));
+	let global = await directus.request(readItems('global_translations'));
 
-    return {
-        global
-    }
-};
+	return {
+		global
+	};
+}

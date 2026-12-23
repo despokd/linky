@@ -5,7 +5,8 @@ Dynamic link landing page
 ## Developing
 
 ```bash
-pnpm install --no-frozen-lockfile
+cp .env.example .env # point API_SERVER at your Directus
+npm install
 npm run dev
 ```
 

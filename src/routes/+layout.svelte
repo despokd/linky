@@ -1,8 +1,10 @@
 <script>
-	import '../app.postcss';
+	import '../app.css';
 	import { _ } from 'svelte-i18n';
-	import Header from '$lib/components/header.svelte';
-	import Footer from '$lib/components/footer.svelte';
+	import Header from '#lib/components/header.svelte';
+	import Footer from '#lib/components/footer.svelte';
+
+	let { children } = $props();
 </script>
 
 <svelte:head>
@@ -18,7 +20,7 @@
 
 <main class="w-full max-w-7xl mx-auto">
 	<div class="px-4">
-		<slot />
+		{@render children()}
 	</div>
 </main>
 
