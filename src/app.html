@@ -4,12 +4,19 @@
 		<meta charset="utf-8" />
 		<link rel="icon" href="%sveltekit.assets%/favicon.png" />
 		<meta name="viewport" content="width=device-width, initial-scale=1" />
-		%sveltekit.head%
+		<script>
+			// Takes over a theme chosen with the former Flowbite button, once
+			try {
+				const former = localStorage.getItem('THEME_PREFERENCE_KEY');
+				if (former && !localStorage.getItem('kd-theme')) localStorage.setItem('kd-theme', former);
+				localStorage.removeItem('THEME_PREFERENCE_KEY');
+			} catch {
+				// Blocked storage: the page follows the device
+			}
+		</script>
+		%theme-init% %sveltekit.head%
 	</head>
-	<body
-		data-sveltekit-preload-data="hover"
-		class="bg-white dark:bg-gray-900 text-black dark:text-white"
-	>
+	<body class="kd" data-sveltekit-preload-data="hover">
 		<div style="display: contents">%sveltekit.body%</div>
 	</body>
 </html>

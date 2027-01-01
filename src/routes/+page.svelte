@@ -1,4 +1,5 @@
 <script>
+	import { Avatar, Title } from '@despokd/kd-design-system-svelte';
 	import { _ } from 'svelte-i18n';
 	import { getTranslation } from '#lib/directus/index.js';
 	import Link from '#lib/components/link.svelte';
@@ -23,19 +24,40 @@
 	{/if}
 </svelte:head>
 
-<section class="mx-auto w-full max-w-sm">
+<section>
 	{#if data.me.image}
-		<img
-			src={data.me.image + '?s=200&d=identicon'}
-			alt={data.me.name}
-			class="mx-auto rounded-full w-36 h-36 m-4"
-		/>
+		<Avatar src={data.me.image + '?s=400&d=identicon'} alt="" size="large" />
 	{/if}
-	<h1 class="text-center text-2xl font-semibold mx-1">{data.me.name}</h1>
-	<p class="text-center p-4 mb-4">{getTranslation(data.me.translations).description_short}</p>
+	<Title level={1}>{data.me.name}</Title>
+	<p>{getTranslation(data.me.translations).description_short}</p>
 	<ul>
 		{#each links as link (link.url)}
 			<li><Link name={link.name} url={link.url} /></li>
 		{/each}
 	</ul>
 </section>
+
+<style>
+	section {
+		display: grid;
+		gap: var(--kd-space-3);
+		justify-items: center;
+		max-width: 48rem;
+		margin-inline: auto;
+		text-align: center;
+	}
+
+	p {
+		margin: 0;
+	}
+
+	ul {
+		display: grid;
+		gap: var(--kd-space-2);
+		width: min(100%, 24rem);
+		margin: 0;
+		padding: 0;
+		/* With `none`, Safari would no longer announce a list */
+		list-style: '';
+	}
+</style>

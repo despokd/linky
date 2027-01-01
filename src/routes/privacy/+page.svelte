@@ -1,6 +1,7 @@
 <script>
 	import { _ } from 'svelte-i18n';
 	import { getTranslation } from '#lib/directus/index.js';
+	import TextPage from '#lib/components/text-page.svelte';
 
 	let { data } = $props();
 
@@ -12,8 +13,4 @@
 	<meta name="description" content={$_('pages.privacy.description')} />
 </svelte:head>
 
-<article class="prose lg:prose-lg dark:prose-invert mx-auto max-w-none">
-	<h1 class="text-center">{$_('pages.privacy.title')}</h1>
-	<!-- eslint-disable-next-line svelte/no-at-html-tags -- trusted content from our own Directus -->
-	{@html privacy}
-</article>
+<TextPage title={$_('pages.privacy.title')} html={privacy} />

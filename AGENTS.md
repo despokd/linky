@@ -20,10 +20,12 @@ Linky is a link landing page: SvelteKit 3 + Svelte 5, prerendered to a static si
 ## Dependencies
 
 - Use npm; `package-lock.json` is the only lockfile and CI runs `npm ci`.
-- Keep `flowbite` on the major that `flowbite-svelte` depends on, so only one copy is installed.
-- `overrides` in `package.json` patch audit findings in svelte-i18n's CLI and the typography plugin. Drop each one once its parent package ships the fix.
+- `overrides` in `package.json` patches an audit finding in svelte-i18n's CLI. Drop it once svelte-i18n ships the fix.
+- Keep `@despokd/kd-design-system` and `@despokd/kd-design-system-svelte` on the same version.
 - svelte-check checks Svelte files under TypeScript 7 only through `@sveltejs/ts-content-mapper` (`contentMappers` in `jsconfig.json`).
 
 ## Styling
 
-Tailwind 4 is configured in CSS (`src/app.css`): plugins, the class-based `dark` variant, the `primary` palette and the flowbite-svelte `@source`. flowbite-svelte 1.x components bring their own default styling (for example `Footer` renders a card, and `GradientButton` size padding replaces the outline padding), so after touching one, compare the result with the intended look and override with `class` or use a plain element.
+- Everything visible comes from the [KD design system](https://components.kdomaratius.de), through its Svelte package. Routes and components here add layout only, in scoped `<style>` blocks with KD's `--kd-space-*` tokens. When a look is missing, extend the component in KD.
+- `src/hooks.server.js` inlines KD's `theme-init.js` at `%theme-init%` in `src/app.html`, so the stored theme (`localStorage`, key `kd-theme`) applies before the first paint.
+- Texts KD shows or announces, such as the theme names, are translated in `src/lib/i18n/locales`.
