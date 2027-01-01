@@ -4,8 +4,8 @@ export const defaultLocale = 'en-GB';
 
 /** The languages of the site, as offered by the language switch */
 export const languages = [
-	{ value: 'en-GB', label: 'EN', description: 'English', lang: 'en' },
-	{ value: 'de-DE', label: 'DE', description: 'Deutsch', lang: 'de' }
+	{ value: 'en-GB', label: 'English', lang: 'en' },
+	{ value: 'de-DE', label: 'Deutsch', lang: 'de' }
 ];
 
 const storageKey = 'linky-language';

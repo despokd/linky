@@ -15,6 +15,9 @@
 	"language": {
 		"label": "Sprache"
 	},
+	"slogan": {
+		"label": "Motto"
+	},
 	"links": {
 		"prompt": "Link auswählen"
 	},

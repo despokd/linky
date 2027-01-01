@@ -1,5 +1,5 @@
 <script>
-	import { Avatar, Lead, LinkHub, Title } from '@despokd/kd-design-system-svelte';
+	import { Avatar, LinkHub, Readout, Title } from '@despokd/kd-design-system-svelte';
 	import { _, locale } from 'svelte-i18n';
 	import { getTranslation } from '#lib/directus/index.js';
 
@@ -55,7 +55,9 @@
 	<div class="intro">
 		<Title level={1}>{data.me.name}</Title>
 		{#if slogan.text}
-			<Lead class="lead" leading={slogan.sign ? sign : undefined}>{slogan.text}</Lead>
+			<Readout class="slogan" label={$_('slogan.label')} leading={slogan.sign ? sign : undefined}>
+				{slogan.text}
+			</Readout>
 		{/if}
 	</div>
 	<LinkHub {links} prompt={$_('links.prompt')}>
@@ -85,7 +87,7 @@
 		padding-inline: var(--kd-link-hub-inset);
 	}
 
-	.intro :global(.lead) {
+	.intro :global(.slogan) {
 		max-width: 30rem;
 	}
 </style>

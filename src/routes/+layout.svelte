@@ -1,12 +1,7 @@
 <script>
 	import '@despokd/kd-design-system/base.css';
 	import '@despokd/kd-design-system/fonts.css';
-	import {
-		AppHeader,
-		Footer,
-		SegmentedControl,
-		ThemeSwitch
-	} from '@despokd/kd-design-system-svelte';
+	import { AppHeader, Footer, Switch, ThemeSwitch } from '@despokd/kd-design-system-svelte';
 	import { onMount } from 'svelte';
 	import { _, locale } from 'svelte-i18n';
 	import { chooseLocale, languages, preferredLocale } from '#lib/i18n/index.js';
@@ -51,13 +46,14 @@
 	<AppHeader skipLabel={$_('common.skip')} minimal>
 		{$_('common.title')}
 		{#snippet actions()}
-			<SegmentedControl
+			<Switch
 				label={$_('language.label')}
 				options={languages}
 				bind:value={() => $locale ?? undefined, chooseLocale}
+				variant="dropdown"
 				minimal
 			/>
-			<ThemeSwitch label={$_('theme.label')} labels={themes} minimal />
+			<ThemeSwitch label={$_('theme.label')} labels={themes} variant="dropdown" minimal />
 		{/snippet}
 	</AppHeader>
 
