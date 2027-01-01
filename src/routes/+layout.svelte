@@ -1,10 +1,20 @@
 <script>
 	import '@despokd/kd-design-system/base.css';
 	import '@despokd/kd-design-system/fonts.css';
-	import { AppHeader, Footer, ThemeSwitch } from '@despokd/kd-design-system-svelte';
-	import { _ } from 'svelte-i18n';
+	import { AppHeader, Footer, Switch, ThemeSwitch } from '@despokd/kd-design-system-svelte';
+	import { onMount } from 'svelte';
+	import { _, locale } from 'svelte-i18n';
+	import { chooseLocale, languages, preferredLocale } from '#lib/i18n/index.js';
 
 	let { children } = $props();
+
+	onMount(() => {
+		locale.set(preferredLocale());
+	});
+
+	$effect(() => {
+		if ($locale) document.documentElement.lang = $locale;
+	});
 
 	const themes = $derived({
 		system: $_('theme.system'),
@@ -36,7 +46,14 @@
 	<AppHeader skipLabel={$_('common.skip')} minimal>
 		{$_('common.title')}
 		{#snippet actions()}
-			<ThemeSwitch label={$_('theme.label')} labels={themes} minimal />
+			<Switch
+				label={$_('language.label')}
+				options={languages}
+				bind:value={() => $locale ?? undefined, chooseLocale}
+				variant="dropdown"
+				minimal
+			/>
+			<ThemeSwitch label={$_('theme.label')} labels={themes} variant="dropdown" minimal />
 		{/snippet}
 	</AppHeader>
 
@@ -62,6 +79,6 @@
 		box-sizing: border-box;
 		flex: 1;
 		width: 100%;
-		padding: var(--kd-space-4) var(--kd-space-3);
+		padding-block: var(--kd-space-4);
 	}
 </style>

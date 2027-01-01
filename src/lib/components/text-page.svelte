@@ -20,5 +20,6 @@
 		gap: var(--kd-space-4);
 		max-width: 68ch;
 		margin-inline: auto;
+		padding-inline: var(--kd-space-3);
 	}
 </style>

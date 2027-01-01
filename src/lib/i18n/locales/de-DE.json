@@ -12,6 +12,15 @@
 		"dark": "Dunkel",
 		"light": "Hell"
 	},
+	"language": {
+		"label": "Sprache"
+	},
+	"slogan": {
+		"label": "Info"
+	},
+	"links": {
+		"prompt": "Link auswählen"
+	},
 	"pages": {
 		"imprint": {
 			"title": "Impressum",

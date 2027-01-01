@@ -1,12 +1,32 @@
 <script>
-	import { Avatar, Title } from '@despokd/kd-design-system-svelte';
-	import { _ } from 'svelte-i18n';
+	import { Alert, Avatar, LinkHub, Title } from '@despokd/kd-design-system-svelte';
+	import { _, locale } from 'svelte-i18n';
 	import { getTranslation } from '#lib/directus/index.js';
-	import Link from '#lib/components/link.svelte';
+
+	const origin = 'https://linky.kdomaratius.de';
 
 	let { data } = $props();
 
-	const links = $derived([...data.links].sort((a, b) => a.sort - b.sort));
+	const links = $derived(
+		[...data.links]
+			.sort((a, b) => a.sort - b.sort)
+			.map(({ name, url }) => {
+				const address = url.replace(/^https?:\/\/(www\.)?/, '').replace(/\/$/, '');
+				return {
+					label: name,
+					href: url,
+					rel: 'noopener noreferrer',
+					// A link named after its address needs no second line
+					description: address.toLowerCase() === name.toLowerCase() ? undefined : address
+				};
+			})
+	);
+
+	const image = $derived(
+		data.me.image_file_portrait && `/images/${data.me.image_file_portrait}.jpg`
+	);
+
+	const slogan = $derived(getTranslation(data.me.translations, $locale).description_short);
 </script>
 
 <svelte:head>
@@ -16,48 +36,50 @@
 	<meta property="twitter:description" content={$_('common.description')} />
 	<meta property="og:title" content={$_('common.title')} />
 	<meta property="og:description" content={$_('common.description')} />
-	<meta property="og:url" content="https://linky.kdomaratius.de" />
-	{#if data.me.image}
-		<meta property="twitter:image" content="{data.me.image}?s=800&d=identicon" />
+	<meta property="og:url" content={origin} />
+	{#if image}
+		<meta property="twitter:image" content="{origin}{image}" />
 		<meta property="twitter:card" content="summary" />
-		<meta property="og:image" content="{data.me.image}?s=800&d=identicon" />
+		<meta property="og:image" content="{origin}{image}" />
 	{/if}
 </svelte:head>
 
-<section>
-	{#if data.me.image}
-		<Avatar src={data.me.image + '?s=400&d=identicon'} alt="" size="large" />
-	{/if}
-	<Title level={1}>{data.me.name}</Title>
-	<p>{getTranslation(data.me.translations).description_short}</p>
-	<ul>
-		{#each links as link (link.url)}
-			<li><Link name={link.name} url={link.url} /></li>
-		{/each}
-	</ul>
-</section>
+<div class="start">
+	<div class="intro">
+		<Title level={1}>{data.me.name}</Title>
+		{#if slogan}
+			<Alert class="slogan" variant="info" label={$_('slogan.label')}>{slogan}</Alert>
+		{/if}
+	</div>
+	<LinkHub {links} prompt={$_('links.prompt')}>
+		{#snippet media()}
+			{#if image}<Avatar src={image} alt="" size="fill" />{/if}
+		{/snippet}
+	</LinkHub>
+</div>
 
 <style>
-	section {
+	/* The board of the LinkHub runs from edge to edge, so this takes back the padding below `main` */
+	.start {
+		--kd-link-hub-inset: clamp(var(--kd-space-3), 4vw, var(--kd-space-5));
+
 		display: grid;
-		gap: var(--kd-space-3);
-		justify-items: center;
-		max-width: 48rem;
-		margin-inline: auto;
-		text-align: center;
+		gap: var(--kd-space-4);
+		max-width: 100rem;
+		margin: calc(-1 * var(--kd-space-2)) auto calc(-1 * var(--kd-space-4));
 	}
 
-	p {
-		margin: 0;
+	.intro {
+		display: flex;
+		flex-wrap: wrap;
+		align-items: end;
+		justify-content: space-between;
+		gap: var(--kd-space-3) var(--kd-space-4);
+		padding-inline: var(--kd-link-hub-inset);
 	}
 
-	ul {
-		display: grid;
-		gap: var(--kd-space-2);
-		width: min(100%, 24rem);
-		margin: 0;
-		padding: 0;
-		/* With `none`, Safari would no longer announce a list */
-		list-style: '';
+	.intro :global(.slogan) {
+		flex: 1 1 24rem;
+		max-width: 30rem;
 	}
 </style>
