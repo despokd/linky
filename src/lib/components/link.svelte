@@ -1,9 +1,9 @@
 <script>
-	import { GradientButton } from 'flowbite-svelte';
+	import { Button } from '@despokd/kd-design-system-svelte';
 	import '@fortawesome/fontawesome-free/css/all.min.css';
 
-	/** @type {{ name: string, url: string, icon?: import('svelte').Snippet }} */
-	let { name, url, icon } = $props();
+	/** @type {{ name: string, url: string }} */
+	let { name, url } = $props();
 
 	const iconClass = $derived.by(() => {
 		switch (name.toLowerCase()) {
@@ -20,30 +20,7 @@
 	});
 </script>
 
-<GradientButton
-	outline
-	shadow
-	size="xl"
-	href={url}
-	rel="noopener noreferrer"
-	class="my-3 flex p-0.5"
-	btnClass="w-full dark:hover:bg-transparent"
->
-	<div class="flex justify-between w-full gap-1">
-		<div class="w-5 h-5">
-			{#if icon}
-				{@render icon()}
-			{:else}
-				<i class={iconClass}></i>
-			{/if}
-		</div>
-		<div>{name}</div>
-		<div class="w-5 h-5"></div>
-	</div>
-</GradientButton>
-
-<style>
-	i {
-		font-size: 1.25rem;
-	}
-</style>
+<Button href={url} rel="noopener noreferrer" variant="secondary" size="large" fullWidth>
+	{#snippet leading()}<i class={iconClass} aria-hidden="true"></i>{/snippet}
+	{name}
+</Button>

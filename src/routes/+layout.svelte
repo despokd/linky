@@ -1,10 +1,26 @@
 <script>
-	import '../app.css';
+	import '@despokd/kd-design-system/base.css';
+	import '@despokd/kd-design-system/fonts.css';
+	import { AppHeader, Footer, ThemeSwitch } from '@despokd/kd-design-system-svelte';
 	import { _ } from 'svelte-i18n';
-	import Header from '#lib/components/header.svelte';
-	import Footer from '#lib/components/footer.svelte';
 
 	let { children } = $props();
+
+	const themes = $derived({
+		system: $_('theme.system'),
+		dark: $_('theme.dark'),
+		light: $_('theme.light')
+	});
+
+	const links = $derived([
+		{ label: $_('pages.imprint.title'), href: '/imprint' },
+		{ label: $_('pages.privacy.title'), href: '/privacy' },
+		{
+			label: $_('common.repository'),
+			href: 'https://github.com/despokd/linky',
+			target: '_blank'
+		}
+	]);
 </script>
 
 <svelte:head>
@@ -16,18 +32,36 @@
 	<meta property="og:description" content={$_('common.description')} />
 </svelte:head>
 
-<Header />
+<div class="page">
+	<AppHeader skipLabel={$_('common.skip')} minimal>
+		{$_('common.title')}
+		{#snippet actions()}
+			<ThemeSwitch label={$_('theme.label')} labels={themes} minimal />
+		{/snippet}
+	</AppHeader>
 
-<main class="w-full max-w-7xl mx-auto">
-	<div class="px-4">
+	<main id="main" tabindex="-1">
 		{@render children()}
-	</div>
-</main>
+	</main>
 
-<Footer />
+	<Footer {links} newTabLabel={$_('common.newTab')} minimal />
+</div>
 
 <style>
-	:global(a) {
-		word-break: break-word;
+	:global(body) {
+		margin: 0;
+	}
+
+	.page {
+		display: flex;
+		flex-direction: column;
+		min-height: 100vh;
+	}
+
+	main {
+		box-sizing: border-box;
+		flex: 1;
+		width: 100%;
+		padding: var(--kd-space-4) var(--kd-space-3);
 	}
 </style>
