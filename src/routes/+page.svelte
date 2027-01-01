@@ -1,5 +1,5 @@
 <script>
-	import { Avatar, LinkHub, Readout, Title } from '@despokd/kd-design-system-svelte';
+	import { Alert, Avatar, LinkHub, Title } from '@despokd/kd-design-system-svelte';
 	import { _, locale } from 'svelte-i18n';
 	import { getTranslation } from '#lib/directus/index.js';
 
@@ -26,12 +26,7 @@
 		data.me.image_file_portrait && `/images/${data.me.image_file_portrait}.jpg`
 	);
 
-	// An emoji at the start of the slogan becomes the sign in front of it
-	const slogan = $derived.by(() => {
-		const text = getTranslation(data.me.translations, $locale).description_short ?? '';
-		const [, sign, rest] = text.match(/^(\p{Extended_Pictographic}\S*)\s+(.*)$/su) ?? [];
-		return { sign, text: rest ?? text };
-	});
+	const slogan = $derived(getTranslation(data.me.translations, $locale).description_short);
 </script>
 
 <svelte:head>
@@ -49,15 +44,11 @@
 	{/if}
 </svelte:head>
 
-{#snippet sign()}{slogan.sign}{/snippet}
-
 <div class="start">
 	<div class="intro">
 		<Title level={1}>{data.me.name}</Title>
-		{#if slogan.text}
-			<Readout class="slogan" label={$_('slogan.label')} leading={slogan.sign ? sign : undefined}>
-				{slogan.text}
-			</Readout>
+		{#if slogan}
+			<Alert class="slogan">{slogan}</Alert>
 		{/if}
 	</div>
 	<LinkHub {links} prompt={$_('links.prompt')}>
@@ -88,6 +79,7 @@
 	}
 
 	.intro :global(.slogan) {
+		flex: 1 1 24rem;
 		max-width: 30rem;
 	}
 </style>
