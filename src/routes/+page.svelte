@@ -48,7 +48,7 @@
 	<div class="intro">
 		<Title level={1}>{data.me.name}</Title>
 		{#if slogan}
-			<Alert class="slogan">{slogan}</Alert>
+			<Alert class="slogan" variant="info" label={$_('slogan.label')}>{slogan}</Alert>
 		{/if}
 	</div>
 	<LinkHub {links} prompt={$_('links.prompt')}>
