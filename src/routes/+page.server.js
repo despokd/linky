@@ -3,10 +3,14 @@ import { directus } from '#lib/directus/client.js';
 
 /** @type {import('./$types').PageServerLoad} */
 export async function load() {
-	let links = await directus.request(readItems('Links'));
+	let links = await directus.request(readItems('Links', { fields: ['name', 'url', 'sort'] }));
 	let me = await directus.request(
 		readSingleton('me', {
-			fields: ['*', { translations: ['*'] }]
+			fields: [
+				'name',
+				'image_file_portrait',
+				{ translations: ['languages_code', 'description_short'] }
+			]
 		})
 	);
 

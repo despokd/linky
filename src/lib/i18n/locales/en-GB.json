@@ -12,6 +12,12 @@
 		"dark": "Dark",
 		"light": "Light"
 	},
+	"language": {
+		"label": "Language"
+	},
+	"links": {
+		"prompt": "Choose a link"
+	},
 	"pages": {
 		"imprint": {
 			"title": "Imprint",
